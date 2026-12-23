@@ -3,16 +3,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>面条面的收音机</title>
-<style>
-:root{color-scheme:light dark}body{margin:0;display:grid;min-height:100svh;place-items:center;text-align:center;font:16px/1.6 system-ui,sans-serif}h1{font-size:22px}button{font:inherit;cursor:pointer;padding:5px 18px;border:1px solid;border-radius:6px;margin:4px}a{color:inherit;font-size:14px}img{image-rendering:pixelated}small{display:block;margin:18px 0;opacity:.8}
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{background:#000;color:#fff;margin:0;font:15px/1.5 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(90%,1290px);padding:clamp(36px,7vw,100px) 0 45px}
+header,.radio,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{gap:24px;margin-bottom:38px}
+h1{margin:0;font-size:clamp(28px,3.1vw,46px);line-height:1.28;font-weight:800;letter-spacing:.02em;transform:scaleX(1.25);transform-origin:left}
+.byline{color:#999;font-size:13px;letter-spacing:.04em;margin:8px 0 0}
+.radio{gap:12px}
+.radio img{image-rendering:pixelated}
+#track{font-size:14px;font-weight:550}
+#position{font:12px/1.6 Consolas,monospace;color:#999}
+.channel{display:grid;gap:2px;white-space:nowrap;margin-right:8px}
+button{width:39px;height:39px;display:grid;place-items:center;cursor:pointer;background:#000;color:white;border:1px solid #666;border-radius:50%;padding:0}
+button:hover{border-color:#fff}button svg{width:15px;height:15px;fill:currentColor}
+#toggle{background:#fff;color:black;border-color:white}
+#toggle[aria-pressed=false] .pause,#toggle[aria-pressed=true] .play{display:none}
+footer{border-top:1px solid #333;margin-top:44px;padding-top:20px;font-size:14px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:660px){header{align-items:flex-start;flex-direction:column;gap:20px;margin-bottom:26px}.radio{width:100%}.channel{margin-right:auto}.radio img{width:43px;height:43px}main{width:89%}button{width:35px;height:35px}}
+
+.album-shelf{color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.album-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:36px 18px}
+.album-grid li{min-width:0}
+.album-art{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:4.4%;background:#161616}
+.album-art>img{display:block;position:absolute;max-width:none;height:auto;pointer-events:none}
+.album-name,.album-artist{display:block;text-wrap:pretty;overflow-wrap:anywhere}
+.album-name{font-size:14px;line-height:1.36;margin-top:12px;letter-spacing:-.01em;font-weight:550}
+.album-artist{font-size:12px;line-height:1.45;color:#a4a4a4;margin-top:4px}
+@media(max-width:1180px){.album-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:940px){.album-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}}
+@media(max-width:700px){.album-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 14px}}
+@media(max-width:490px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.album-name{font-size:14px;margin-top:9px}}
+
 </style>
 <main>
-<img width="88" height="88" alt="面条面的收音机" src="https://raw.githubusercontent.com/miantiaomian/miantiaomian/main/assets/radio.gif">
-<h1 aria-live="polite" id="track">海边散步</h1>
-<button id="toggle">播放</button> <button id="next">下一首</button>
-<small id="position">01 / 03</small>
-<a href="https://github.com/miantiaomian">← 返回面条面的 GitHub</a>
-</main>
+<header>
+<div><h1>喜欢的专辑</h1><p class="byline">面条面的收音机　/　13 张封面</p></div>
+<section class="radio" aria-label="像素小曲">
+<img src="https://raw.githubusercontent.com/miantiaomian/miantiaomian/main/assets/radio.gif" width="52" height="52" alt="">
+<div class="channel"><span id="track" aria-live="polite">海边散步</span><small id="position">01 / 03</small></div>
+<button id="toggle" aria-label="播放像素小曲" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 1 19 10 5 19Z"/><path class="pause" d="M4 2h4v16H4zm8 0h4v16h-4z"/></svg></button>
+<button id="next" aria-label="下一首像素小曲"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 14 10 2 18ZM15 2h3v16h-3z"/></svg></button>
+</section>
+</header>
+<section class="album-shelf" aria-label="喜欢的专辑"><ol class="album-grid">
+<li><span class="album-art"><img src="covers/01.png" alt="" style="width:104.3859649122807%;left:-2.1929824561403506%;top:-3.9473684210526314%"></span><span class="album-name">Vooid (2025)</span><span class="album-artist">Vooid</span></li>
+<li><span class="album-art"><img src="covers/02.png" alt="" style="width:108.77192982456141%;left:-1.7543859649122806%;top:-1.3157894736842104%"></span><span class="album-name">我們的靈魂樂</span><span class="album-artist">透明雜誌</span></li>
+<li><span class="album-art"><img src="covers/03.png" alt="" style="width:110.08771929824562%;left:-5.263157894736842%;top:-3.508771929824561%"></span><span class="album-name">透明雜誌FOREVER</span><span class="album-artist">透明雜誌</span></li>
+<li><span class="album-art"><img src="covers/04.png" alt="" style="width:107.01754385964912%;left:-5.263157894736842%;top:-4.385964912280701%"></span><span class="album-name">ワールドイズユアーズ</span><span class="album-artist">MASS OF THE FERMENTING DREGS</span></li>
+<li><span class="album-art"><img src="covers/05.png" alt="" style="width:108.33333333333333%;left:-5.701754385964912%;top:-4.385964912280701%"></span><span class="album-name">ゼロコンマ、色とりどりの世界</span><span class="album-artist">MASS OF THE FERMENTING DREGS</span></li>
+<li><span class="album-art"><img src="covers/06.png" alt="" style="width:109.21052631578947%;left:-3.508771929824561%;top:-3.9473684210526314%"></span><span class="album-name">MASS OF THE FERMENTING DREGS</span><span class="album-artist">MASS OF THE FERMENTING DREGS</span></li>
+<li><span class="album-art"><img src="covers/07.png" alt="" style="width:107.01754385964912%;left:-6.578947368421052%;top:-2.631578947368421%"></span><span class="album-name">downt</span><span class="album-artist">downt</span></li>
+<li><span class="album-art"><img src="covers/08.png" alt="" style="width:108.77192982456141%;left:-5.263157894736842%;top:-3.508771929824561%"></span><span class="album-name">8/31(Yda011)</span><span class="album-artist">downt</span></li>
+<li><span class="album-art"><img src="covers/09.png" alt="" style="width:109.21052631578947%;left:-3.508771929824561%;top:-4.824561403508771%"></span><span class="album-name">NUM HEAVYMETALLIC</span><span class="album-artist">NUMBER GIRL</span></li>
+<li><span class="album-art"><img src="covers/10.png" alt="" style="width:109.21052631578947%;left:-3.508771929824561%;top:-4.385964912280701%"></span><span class="album-name">School Girl Distortional Addict</span><span class="album-artist">NUMBER GIRL</span></li>
+<li><span class="album-art"><img src="covers/11.png" alt="" style="width:108.33333333333333%;left:-3.070175438596491%;top:-2.631578947368421%"></span><span class="album-name">School Girl Bye Bye</span><span class="album-artist">NUMBER GIRL</span></li>
+<li><span class="album-art"><img src="covers/12.png" alt="" style="width:107.45614035087718%;left:-3.9473684210526314%;top:-3.9473684210526314%"></span><span class="album-name">呪詛告白初恋そして世界</span><span class="album-artist">moreru</span></li>
+<li><span class="album-art"><img src="covers/13.png" alt="" style="width:107.01754385964912%;left:-3.9473684210526314%;top:-3.508771929824561%"></span><span class="album-name">野口、久津川で爆死</span><span class="album-artist">モーモールルギャバン</span></li>
+</ol></section><footer><a href="https://github.com/miantiaomian">← 面条面的 GitHub</a></footer></main>
 <script>
 const songs=[
  ['海边散步',.23,[60,64,67,72,71,67,64,62,65,69,72,76,74,72,69,67,64,67,72,76,79,76,74,72,69,65,67,71,72,null,67,null],[48,53,45,43]],
@@ -51,13 +103,13 @@ function start(){
  cue=ac.currentTime+.04
  tick()
  timer=setInterval(tick,70)
- button.textContent='暂停'
+ button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','暂停像素小曲')
 }
 function stop(){
  clearInterval(timer)
  ac.close()
  ac=null
- button.textContent='播放'
+ button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','播放像素小曲')
 }
 button.onclick=()=>ac?stop():start()
 document.getElementById('next').onclick=()=>{
