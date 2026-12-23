@@ -112,6 +112,8 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
 @keyframes spin{to{transform:rotate(1turn)}}
 nav{margin-bottom:4.6%}
 .keepsake{position:relative;isolation:isolate;z-index:2}
+#slit{overflow:hidden;position:relative;padding-bottom:6px;margin-top:-2%;z-index:1}
+#slip{position:relative;isolation:isolate;width:92%;margin:0 auto;color:#202530;padding:9% 5.4% 6%;background:linear-gradient(#1c150fd6,#3931241f 9%,transparent 17%),linear-gradient(90deg,#e3dfd4,#f7f3e7 4%,#f2efe5 51%,#e5e1d8 51.7%,#f5f1e6 54%,#f2eee3 97%,#e4e0d7);clip-path:polygon(0 0,100% 0,100% calc(100% - 2px),98% 100%,95% calc(100% - 1px),83% 100%,76% calc(100% - 2px),50% 100%,30% calc(100% - 2px),13% 100%,4% calc(100% - 2px),0 100%)}
 #slip:before{content:"";pointer-events:none;position:absolute;inset:0;background:var(--noise);mix-blend-mode:multiply;opacity:.16;z-index:-1}
 .info{display:flex;align-items:center;gap:5%}
 #slip .square{width:38%;flex:none;box-shadow:0 1px 3px #1114}
@@ -228,9 +230,6 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
 @media(max-width:365px){#editNote svg{display:none}.noteActions{gap:10px}#editor #saveNote{padding:9px 12px}}
 
 
-@font-face{font-family:Letter;src:url("ink/letter.woff2") format("woff2");font-display:swap}
-@font-face{font-family:LongCang;src:url("ink/longcang.woff2") format("woff2");font-display:swap}
-:root{--hand:Letter,LongCang,"Kaiti SC",KaiTi,STKaiti,cursive}
 #stand{position:fixed;z-index:12;aspect-ratio:600/386;filter:drop-shadow(1px 13px 13px #000a);cursor:pointer}
 #stand:before{content:"";position:absolute;right:99%;width:24%;inset-block:0}
 #stand:hover{filter:drop-shadow(1px 15px 13px #000c) brightness(1.08)}
@@ -246,54 +245,20 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
 .film:hover{background:#fff1}
 .maglabel{position:absolute;inset:61.6% 7.5% auto;height:15.8%;border-radius:.85cqw;background:linear-gradient(110deg,#fff2,#ffffff00 52%,#302b280a),#f0eadc;box-shadow:0 .27cqw .6cqw #020410b3,inset 0 .16cqw #fff8;color:#201f20}
 .maglabel:before{content:"";position:absolute;inset:0;background:var(--noise);mix-blend-mode:multiply;opacity:.36;pointer-events:none}
-#page .playerColumn{min-width:0;position:relative;container-type:inline-size;z-index:2}
 #page .transport{box-shadow:0 .28cqw .16cqw var(--rim),0 -.2cqw .2cqw #000a}
-#slit{width:100%;overflow:hidden;position:relative;container-type:inline-size;padding:2px 0 5px;filter:drop-shadow(0 10px 18px #0009)}
-#slip{position:relative;isolation:isolate;width:100%;margin:0 auto;color:#182940;padding:5.6% 7.8% 7.2%;background:linear-gradient(91deg,#c1926026,transparent 4% 96%,#a4876229),linear-gradient(137deg,#f5ebd8,#f3e6d2 37%,#f7eedf 72%,#eee1ce);clip-path:polygon(.4% 0,33% .25%,76% 0,99.5% .4%,100% 44%,99.6% 78%,100% 99.8%,82% 99.6%,70% 100%,26% 99.8%,0 100%,.25% 87%,0 61%,.23% 40%)}
-#slip:after{content:"";position:absolute;inset:2.6cqw;pointer-events:none;border:1.25px solid #235376a6;outline:.6px solid #28577866;outline-offset:2px}
-#slip:before{opacity:.27}
-.folio{display:flex;align-items:center;justify-content:space-between;margin-bottom:4%;font:700 clamp(11px,2.65cqw,13px) var(--mono);letter-spacing:.1em;color:#20476a}
-#date{color:#b12a20;transform:rotate(-5deg);font:normal clamp(22px,6cqw,32px)/1 var(--hand)}
-#slip .info{gap:5.5%}
-#slip .square{width:39%;transform:rotate(-2deg);box-shadow:0 1px 4px #34160447}
-.hasNote #slip .square{width:25%}
-#page #slip #band{font:normal clamp(28px,8.1cqw,41px)/1.12 var(--hand);letter-spacing:-.04em;color:#162746}
-#page #slip #band.long{font:700 clamp(14px,4.4cqw,23px)/1.03 "Arial Narrow",Arial,sans-serif}
-#slip #song{font:400 clamp(17px,4.92cqw,25px)/1.15 var(--hand);color:#1f395d;margin-top:6px}
-#slip #style{font-size:clamp(11px,2.77cqw,14px);color:#5f584c;margin-top:7px}
-#slip #story,#noteInput{font:normal clamp(21px,5.6cqw,29px)/1.42 var(--hand);letter-spacing:.005em;color:#173963;background:none;text-wrap:pretty;word-break:normal;overflow-wrap:anywhere}
-#slip #story{padding-top:6.5%;transform:rotate(-.65deg);white-space:pre-line}
-#noteInput{font-size:25px;line-height:1.45;padding:4px}
+#slip #story,#noteInput{font:400 clamp(14px,3.63cqw,18px)/1.95 "Microsoft YaHei",system-ui,sans-serif;color:#202530;background:none;overflow-wrap:anywhere}
+#slip #story{padding-top:6.5%;white-space:pre-line;text-wrap:pretty}
+#noteInput{font-size:16px;line-height:2;padding:4px}
 #noteInput:focus{box-shadow:none}
-#slip #gallery{margin:6.5% 0 0}
-#slip .photo{height:clamp(85px,26cqw,134px)}
-#page .underside,#page .sources{padding-inline:1%}
-@media(min-width:761px){
- body.detail #studio{width:min(90vw,1150px)}
- body.detail #page{width:100%;max-width:none}
- body.detail .top{margin-bottom:clamp(24px,5svh,64px)}
- #page nav{margin-bottom:clamp(13px,2svh,24px)}
- #page #readNote{display:none}
- .keepsake{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);gap:6%;align-items:center}
- #slip{min-height:96cqw;display:flex;flex-direction:column}
- #page:not(.hasNote) #slip .info{flex-direction:column;gap:5cqw;text-align:center;margin:auto 0}
- #page:not(.hasNote) #slip .square{width:53%}
- #page:not(.hasNote) #slip #song{margin-left:0}
- #page.hasNote .playerColumn{position:sticky;top:40px;align-self:start;margin-top:8%}
- #page .transport #editNote{font-size:clamp(11px,2.77cqw,17px)}
-}
-@media(max-width:760px){
- #slit{margin-top:6%}
- #slip{padding-block:6% 8%}
- .playerColumn .underside{padding-top:4%}
- .playerColumn .sources{margin-top:2%}
- #page .sources a,#page .sources button{font-size:12px}
- #stand{max-width:38vw}
-}
-@media(max-width:355px){.maglabel{inset-inline:5.6%}#nowTitle{gap:1cqw}#slip #story{font-size:20px}}
+#slip #story{padding-top:5.5%;font-size:clamp(14px,3.44cqw,17px)}
+#slit{margin-top:-2.5%;isolation:isolate}
+#slit:after{content:"";position:absolute;pointer-events:none;inset:0 4% auto;height:7cqw;background:linear-gradient(#16151a88,transparent)}
+#slip{color:#202530;background:linear-gradient(91deg,#d7cdbd,#f6eddb 4%,#f4ebd9 51%,#e9decc 51.7%,#f5ecd9 54%,#f6eddd 97%,#e6dbc9)}
+@media(max-width:760px){#page .sources a,#page .sources button{font-size:12px}#stand{max-width:38vw}}
+@media(max-width:355px){.maglabel{inset-inline:5.6%}#nowTitle{gap:1cqw}#slip #story{font-size:14px}}
 
 #stack:has(.lifted) .tape:not(.lifted) .picked{opacity:0}
-#slip #story.longStory{transform:none}
+
 #slip:before{opacity:.185}
 #noteInput:focus{outline:1px dashed #9a8d7655;outline-offset:4px}
 @media(max-width:960px){#stand:before{width:6%}}
@@ -329,7 +294,6 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
  <article class="left" id="page" hidden>
    <nav><div class="navLeft"><a href="#wall" class="back"><svg class="ico rev"><use href="#iArrow"/></svg> 换磁带</a><a href="#story" id="readNote" hidden>手记 ↓</a></div><div><a id="prev" aria-label="上一盒磁带"><svg class="ico rev"><use href="#iArrow"/></svg></a><span id="count"></span><a id="next" aria-label="下一盒磁带"><svg class="ico"><use href="#iArrow"/></svg></a></div></nav>
    <div class="keepsake">
-    <div class="playerColumn">
     <div class="tapeFace" id="cassette" role="group" aria-label="磁带播放器">
       <div id="mechanism"></div>
       <button class="film toggle" aria-label="播放"></button>
@@ -348,12 +312,8 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
      </div>
     </div>
 
-   <div class="underside"><span id="playstate" role="status"></span><label class="volume" title="音量"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="72" aria-label="音量"></label></div>
-   <div class="sources"><a id="outside" target="_blank" rel="noopener noreferrer"></a><a id="extra" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">播放本地音频</button></div>
-    </div>
     <div id="slit">
      <div id="slip">
-      <div class="folio"><span id="fileNo"></span><span id="date"></span></div>
       <div class="info">
        <div class="square"><img id="cover" alt=""></div>
        <div class="caption"><h1 id="band"></h1><h2 id="song"></h2><p id="style"></p></div>
@@ -367,6 +327,8 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
      </div>
     </div>
    </div>
+   <div class="underside"><span id="playstate" role="status"></span><label class="volume" title="音量"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="72" aria-label="音量"></label></div>
+   <div class="sources"><a id="outside" target="_blank" rel="noopener noreferrer"></a><a id="extra" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">播放本地音频</button></div>
  </article>
 </main>
 </div>
@@ -1524,7 +1486,7 @@ function paintNote(){
  const text=loadNote(index)
  by('readNote').hidden=!text
  by('story').hidden=!text
- by('story').textContent=text;by('story').classList.toggle('longStory',text.length>230)
+ by('story').textContent=text
  by('page').classList.toggle('hasNote',!!text)
 }
 function closeNote(){
@@ -1761,14 +1723,12 @@ function render(){
  by('mechanism').innerHTML=shell(index,'main')
  by('cassette').style.setProperty('--stock',molds[index][2])
  by('cassette').style.setProperty('--rim',molds[index][1])
- by('fileNo').textContent='TAPE  /  '+pad(index+1)
- by('date').textContent=r.year
  by('gallery').hidden=index!==13
  if(index===13)mountGallery()
  by('band').textContent=r.artist
  by('band').classList.toggle('long',r.artist.length>12)
  by('song').textContent='《'+r.title+'》'
- by('style').textContent=r.genre||'';by('style').hidden=!r.genre
+ by('style').textContent=r.genre||r.year
  by('readNote').textContent='手记 ↓'
  paintNote()
  by('count').textContent=pad(index+1)+' / '+pad(records.length)
@@ -1918,7 +1878,7 @@ function takeSnapshot(button){
 function unfold(snapshot){
  if(reduced.matches)return
  const face=by('cassette'),dest=face.getBoundingClientRect()
- const delay=snapshot?.standing?510:snapshot?900:320
+ const delay=snapshot?.standing?550:snapshot?930:345
  if(snapshot?.standing){
   const start=snapshot.standing
   const x=start.x+start.width/2-dest.x-dest.width/2
@@ -1961,8 +1921,7 @@ function unfold(snapshot){
  }else{
   tween(face,[{opacity:0,transform:'translateY(-10%) rotateX(32deg)'},{opacity:1,transform:'none'}],380)
  }
- const direction=small.matches?'Y':'X'
- tween(by('slip'),[{transform:'translate'+direction+'(-102%)'},{transform:'translate'+direction+'(0)'}],740,delay,'cubic-bezier(.25,.1,.18,1)')
+ tween(by('slip'),[{transform:'translateY(-102%)'},{transform:'translateY(-97%)',offset:.09},{transform:'translateY(0)'}],by('story').hidden?680:940,delay,'cubic-bezier(.3,.05,.16,1)')
  for(const el of document.querySelectorAll('#page nav,.underside,#page .sources')){
   const nav=el.tagName==='NAV'
   tween(el,[{opacity:0},{opacity:1}],320,nav?delay*.65:delay+385)
