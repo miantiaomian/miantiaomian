@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面条面的收音机</title>
+<style>
+:root{color-scheme:light dark}body{margin:0;display:grid;min-height:100svh;place-items:center;text-align:center;font:16px/1.6 system-ui,sans-serif}h1{font-size:22px}button{font:inherit;cursor:pointer;padding:5px 18px;border:1px solid;border-radius:6px;margin:4px}a{color:inherit;font-size:14px}img{image-rendering:pixelated}small{display:block;margin:18px 0;opacity:.8}
+</style>
+<main>
+<img width="88" height="88" alt="面条面的收音机" src="https://raw.githubusercontent.com/miantiaomian/miantiaomian/main/assets/radio.gif">
+<h1 aria-live="polite" id="track">海边散步</h1>
+<button id="toggle">播放</button> <button id="next">下一首</button>
+<small id="position">01 / 03</small>
+<a href="https://github.com/miantiaomian">← 返回面条面的 GitHub</a>
+</main>
+<script>
+const songs=[
+ ['海边散步',.23,[60,64,67,72,71,67,64,62,65,69,72,76,74,72,69,67,64,67,72,76,79,76,74,72,69,65,67,71,72,null,67,null],[48,53,45,43]],
+ ['森林来信',.19,[72,76,79,null,74,76,72,67,69,72,76,72,69,67,64,null,65,69,72,77,76,72,69,65,67,null,71,74,72,67,64,67],[48,45,41,43]],
+ ['夜航',.32,[69,null,72,76,79,76,72,null,67,null,71,74,76,74,71,null,65,69,72,76,77,76,72,69,64,null,67,71,69,null,null,null],[45,43,41,40]]
+]
+let ac,index=0,step=0,timer,cue
+const button=document.getElementById('toggle')
+function note(key,at,duration,volume,wave){
+ if(key==null)return
+ const osc=ac.createOscillator(),gain=ac.createGain()
+ osc.type=wave
+ osc.frequency.value=440*Math.pow(2,(key-69)/12)
+ gain.gain.setValueAtTime(0,at)
+ gain.gain.linearRampToValueAtTime(volume,at+.015)
+ gain.gain.exponentialRampToValueAtTime(.0001,at+duration)
+ osc.connect(gain).connect(ac.destination)
+ osc.start(at)
+ osc.stop(at+duration)
+}
+function tick(){
+ const [,speed,melody,bass]=songs[index]
+ if(cue<ac.currentTime)cue=ac.currentTime+.02
+ while(cue<ac.currentTime+.18){
+  const root=bass[Math.floor(step/8)]
+  if(step%2===0)note(root+[0,7,12,7][step%8/2],cue,speed*3,.075,'sine')
+  note(melody[step],cue,speed*2,.085,'triangle')
+  note(melody[step],cue+speed*1.5,speed*2,.018,'sine')
+  step=(step+1)%melody.length
+  cue+=speed
+ }
+}
+function start(){
+ ac=new AudioContext()
+ ac.resume()
+ cue=ac.currentTime+.04
+ tick()
+ timer=setInterval(tick,70)
+ button.textContent='暂停'
+}
+function stop(){
+ clearInterval(timer)
+ ac.close()
+ ac=null
+ button.textContent='播放'
+}
+button.onclick=()=>ac?stop():start()
+document.getElementById('next').onclick=()=>{
+ if(ac)stop()
+ index=(index+1)%songs.length
+ step=0
+ document.getElementById('track').textContent=songs[index][0]
+ document.getElementById('position').textContent='0'+(index+1)+' / 03'
+ start()
+}
+window.addEventListener('pagehide',()=>{if(ac)stop()})
+</script>
+</html>
