@@ -228,6 +228,96 @@ box-shadow:inset 0 0 0 .32cqw #d3d786,inset 0 0 0 .87cqw #999535,inset .9cqw .6c
 .miniClip{animation:spin 9.6s linear infinite paused}
 .playing .miniClip{animation-play-state:running}
 
+
+/* 透明层压亚克力。只在厚边、压槽和高光处着色，唱片和红灯保留原色。 */
+:root{--acid:#f0ede7}
+.logo svg{color:#f7f7f3}
+.device:before,.device:after,.nut,.sticker,.clip,.brandMark,.pivot,.gloss,.panel:before{filter:grayscale(1)}
+.device:before{background:linear-gradient(95deg,#17181a,#767878 4%,#151617 5% 89%,#b2b4b3 96%,#333536);inset:auto -1% -1% 1.5%;height:2%}
+.device:after{background:linear-gradient(#f9fbff50,#363636 7%,#b5b5b5 15%,#191919 28%,#ffffff44,#3b3c3e 65%,#151515 70%,#939393)}
+.bodyplate{background:linear-gradient(117deg,#f3f8ff46 0%,transparent 14%,#a0afbc24 49%,#dae6eb33 53%,transparent 55%,#fff1 75%,transparent),rgba(210,226,244,.063);box-shadow:inset 0 0 0 .24cqw #eff2f5aa,inset 0 0 0 .8cqw #787c804a,inset .85cqw .6cqw 1.3cqw #fff5,inset -.55cqw -.72cqw 1cqw #a6acb480,0 0 0 .21cqw #191919}
+.bodyplate:before{border:.25cqw solid #d6dbe466;box-shadow:inset 0 0 1.25cqw #000b,0 0 .4cqw #fff6;background:linear-gradient(97deg,#ffffff2b,transparent 4% 95%,#acb4bd4b)}
+.bodyplate:after{opacity:.085}
+.circuit{border:.27cqw solid #d1dae333;box-shadow:0 0 .4cqw #ccd3d594,inset 0 0 1.2cqw #05050582;opacity:.91;filter:grayscale(1);background:repeating-linear-gradient(90deg,transparent 0 7%,#fff2 7.1% 7.5%,#0005 7.8% 8%,transparent 8.3% 17%),repeating-linear-gradient(0deg,transparent 0 4%,#aaa4 4.2% 4.5%,#fff2 4.8% 4.9%,transparent 5.1% 9%)}
+.circuit:before{background:linear-gradient(90deg,transparent 20%,#030303 20% 26%,transparent 26% 37%,#070707 37% 54%,transparent 54%),repeating-linear-gradient(90deg,#969696 0 .6cqw,#111 .6cqw 1.45cqw);box-shadow:0 0 .3cqw #232323;filter:none;height:5%;width:57%}
+.circuit:after{border:.22cqw solid #eff4fa94;box-shadow:0 0 .54cqw #fff6,inset .4cqw .6cqw .65cqw #000a;outline:.6cqw double #fff5;top:2%;height:66%;width:96%;left:2%;border-radius:6%}
+.sheen{background:linear-gradient(123deg,#ffffff2e,transparent 19%,#ffffff07 43%,#ffffff19 49%,transparent 50% 95%,#ffffff27);box-shadow:inset .38cqw .39cqw .21cqw #ffffffa1,inset -.31cqw 0 .31cqw #ffffff57;border-radius:1.7cqw}
+.sheen:before{filter:grayscale(1)}
+.rail{background:linear-gradient(#f8fbff66,#54575b7d)}
+.well{background:transparent;box-shadow:0 .52cqw .4cqw #ffffff67,0 -.61cqw 1cqw #121316,inset .6cqw .9cqw 2cqw #0a0b0b,0 1.5cqw 4cqw #111a}
+.panel{box-shadow:inset 0 .27cqw .2cqw #848789,inset 0 -.45cqw .55cqw #050606,0 -.47cqw .74cqw #18191c,0 .35cqw .6cqw #fafafa7d}
+nav{margin-bottom:4.6%}
+.keepsake{position:relative;isolation:isolate;z-index:2}
+.tapeFace{width:100%;display:block;aspect-ratio:1.59;position:relative;z-index:2;border-radius:3.1% / 5%;container-type:inline-size;transform-style:preserve-3d;background:linear-gradient(152deg,#ffffff4a,transparent 18% 75%,#ffffff0f 83%,transparent),repeating-linear-gradient(0deg,#101113 0 .24cqw,#28292b .25cqw .49cqw);box-shadow:inset 0 .38cqw .38cqw #d9d8d6a6,inset 0 0 0 .25cqw #787775,inset .1cqw 0 0 1.04cqw #131313,inset 0 0 0 1.24cqw #ffffff5c,0 .78cqw 0 #0a0a0b,0 1.04cqw 0 #54565b,0 1.5cqw 1.4cqw #0008;overflow:hidden;color:#121211}
+.tapeFace:after{content:"";position:absolute;inset:0;background:linear-gradient(111deg,transparent 8%,#fff2 31%,transparent 31.4% 68%,#fff1 82%,transparent 89%),var(--noise);opacity:.16;pointer-events:none}
+.tapeFace:hover{color:#141414}
+.pin{position:absolute;width:2.36%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 .45cqw #060606,0 0 0 .68cqw #9090908c;background:linear-gradient(40deg,#6f7374,#e5e6dd 60%,#73757a)}
+.pin:before,.pin:after{content:"";position:absolute;height:14%;width:80%;top:43%;left:10%;background:#292a2b;transform:rotate(25deg)}
+.pin:after{transform:rotate(-65deg)}
+.tl,.tr{top:3.8%}.bl,.br{bottom:4.7%}.tl,.bl{left:2.55%}.tr,.br{right:2.55%}
+.br,.tl{rotate:48deg}
+.jcard{position:absolute;inset:7.7% 6% 22.8%;border-radius:2cqw;overflow:hidden;background:#f0ebdc;box-shadow:0 0 0 .35cqw #131313,0 .3cqw .3cqw .36cqw #ffffff40,inset 0 0 1.3cqw #0003}
+.printing,.maglabel{position:absolute;inset:0 0 auto;height:26%;display:flex;align-items:center;justify-content:space-between;gap:2.3cqw;padding:0 3cqw}
+#printSide{font:900 5.1cqw/1.3 Arial,sans-serif;background:#171716;color:#f1efe7;width:6.55cqw;border-radius:.55cqw}
+#printTitle{font:900 4.1cqw/1.08 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-.035em}
+#printTitle.long{font-size:3.1cqw}
+.dolby{font:700 1.7cqw/1.2 var(--mono);text-align:right}
+.wrapArt{position:absolute;inset:26% 0 16%;display:block;overflow:hidden;border-block:.46cqw solid #1c1c1b;background:var(--tint)}
+.wrapArt img{width:100%;position:absolute;left:0;top:0;transform:translateY(-35%)}
+.film{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:32% 12% 22%;border-radius:99px;background:linear-gradient(#151412,#292828 70%,#0e0e0e);box-shadow:0 0 0 .5cqw #c1baab,0 0 0 1.3cqw #191a1b,inset 0 1cqw 1cqw #0009;padding:0 3.45cqw}
+.spool{width:20%;aspect-ratio:1;position:relative;border-radius:50%;background:repeating-conic-gradient(#e4ded2 0 13deg,transparent 13deg 60deg),radial-gradient(circle,#0a0b0c 45%,#d1c9b8 46% 62%,#676355 63%);box-shadow:0 0 0 .35cqw #aaa9a2,0 0 0 1.1cqw #0b0b0b,0 0 0 1.35cqw #57544c;animation:spin 3.7s linear infinite paused}
+.spool i{position:absolute;inset:25%;border-radius:50%;background:#0a0a0b;box-shadow:inset 0 .4cqw .7cqw #000}
+.spool:last-child{animation-duration:3.1s}
+.playing .spool{animation-play-state:running}
+.meter{width:43%;height:52%;background:radial-gradient(ellipse 55% 230% at 0% 50%,#201711 50%,transparent 54%),radial-gradient(ellipse 44% 240% at 100% 50%,#241a13 50%,transparent 54%),linear-gradient(#665544,#a18c77 70%,#635344);box-shadow:0 0 0 .3cqw #5d5b55,inset 0 .5cqw 1cqw #080706;border-radius:1cqw;position:relative}
+.meter:after{content:"";position:absolute;inset:60% 9% 13%;background:repeating-linear-gradient(90deg,#ede9dda6 0 .35cqw,transparent .35cqw 2cqw)}
+.maglabel{inset:auto 0 0;height:16%;font:700 2.18cqw var(--mono);text-transform:uppercase}
+.maglabel b{font:900 2.55cqw Arial,sans-serif;letter-spacing:-.03em}
+.head{position:absolute;inset:80% 16% -.2%;clip-path:polygon(0 100%,6% 0,94% 0,100% 100%);background:linear-gradient(#777 .6%,#262629 6%,#121214);display:flex;align-items:center;justify-content:space-evenly;box-shadow:inset 0 .32cqw .3cqw #aaa,inset 0 -.75cqw .85cqw #050505}
+.head i{width:7%;aspect-ratio:1;border-radius:50%;background:#080808;box-shadow:0 .24cqw .25cqw #aaa8,inset 0 0 1cqw #000}
+.head i:nth-child(2),.head i:nth-child(4){height:36%;width:5%;border-radius:32%}
+.head .pin{position:relative;width:3.4%;margin-top:-3%}
+.railings{position:absolute;inset:81% 4% 10%;border-block:.45cqw double #b8bbbf66;background:repeating-linear-gradient(0deg,#09090b 0 .32cqw,#333436 .4cqw .72cqw)}
+#slit{overflow:hidden;position:relative;padding-bottom:6px;margin-top:-2%;z-index:1}
+#slip{position:relative;isolation:isolate;width:92%;margin:0 auto;color:#202530;padding:9% 5.4% 6%;background:linear-gradient(#1c150fd6,#3931241f 9%,transparent 17%),linear-gradient(90deg,#e3dfd4,#f7f3e7 4%,#f2efe5 51%,#e5e1d8 51.7%,#f5f1e6 54%,#f2eee3 97%,#e4e0d7);clip-path:polygon(0 0,100% 0,100% calc(100% - 2px),98% 100%,95% calc(100% - 1px),83% 100%,76% calc(100% - 2px),50% 100%,30% calc(100% - 2px),13% 100%,4% calc(100% - 2px),0 100%)}
+#slip:before{content:"";pointer-events:none;position:absolute;inset:0;background:var(--noise);mix-blend-mode:multiply;opacity:.16;z-index:-1}
+.info{display:flex;align-items:center;gap:5%}
+#slip .square{width:38%;flex:none;box-shadow:0 1px 3px #1114}
+.hasNote #slip .square{width:20%}
+#slip .caption{display:block;flex:1;margin:0;min-width:0}
+#page #slip #band{transform:none;width:100%;font-size:clamp(19px,5.22cqw,27px);font-weight:900;line-height:1.15;letter-spacing:-.04em}
+#page #slip #band.long{font-size:clamp(13px,3.87cqw,22px)}
+#slip #song{font-size:clamp(13px,3.3cqw,17px);font-weight:500;margin:6px 0 0 -.5em;text-wrap:balance}
+#slip #style{font-size:clamp(11px,2.66cqw,13px);color:#656157;margin:5px 0 0}
+#slip #story{text-wrap:balance;--line:clamp(26px,6.5cqw,33px);font:400 clamp(14px,3.44cqw,17px)/var(--line) "Microsoft YaHei",system-ui,sans-serif;white-space:pre-line;color:#1d3047;margin-top:5%;padding:0;background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#667b972a calc(var(--line) - 1px) var(--line))}
+#gallery{position:relative;margin:6% -2% 0}
+#strip{overflow:hidden;user-select:none;touch-action:pan-y;cursor:grab}
+#strip.dragging{cursor:grabbing}
+.photoTrack,.photoSet{display:flex;align-items:center;width:max-content}
+.photoSet{gap:5px;padding-right:5px}
+.photo{height:clamp(100px,28.6cqw,156px);width:auto;flex:none;pointer-events:none}
+#gallery button{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:48px;display:grid;place-items:center;color:#181817;background:#f1ede3bd;z-index:2}
+#gallery button:hover{background:#f1ede3}
+#gallery .ico{width:17px}
+.goLeft{left:-10px}.goRight{right:-10px}
+.underside{display:flex;justify-content:space-between;align-items:center;padding:3% 3% 0}
+.sources{margin-top:3%;padding:0 3%}
+#page #readNote{font-size:13px}#page nav .navLeft{gap:22px}#page nav #readNote{color:#a6a6a4}
+.casting{position:fixed;pointer-events:none;z-index:0;overflow:hidden;inset:0}
+.casting .snapshot{position:absolute;overflow:visible}
+.casting svg{pointer-events:none;overflow:visible}
+.snapshot .pickOut{position:absolute;left:0;width:100%}
+.snapshot .pickOut svg{width:136%;height:199.7%;top:-49.85%;left:-18%;position:absolute}
+@media(max-width:760px){
+ body.detail .room{display:block}
+ body.detail #page{display:block;width:100%}
+ body.detail .right{margin:42px auto 0}
+ #page nav{margin-bottom:6%}
+ body.detail #studio{padding-bottom:38px}
+ #page #readNote{padding:8px}
+ .caption{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -258,20 +348,40 @@ box-shadow:inset 0 0 0 .32cqw #d3d786,inset 0 0 0 .87cqw #999535,inset .9cqw .6c
    <div class="hint"><span>选一盒磁带听听</span><span>01 — 14</span></div>
  </section>
  <article class="left" id="page" hidden>
-   <nav><a href="#wall" class="back"><svg class="ico rev"><use href="#iArrow"/></svg> 换磁带</a><div><a id="prev" aria-label="上一盒磁带"><svg class="ico rev"><use href="#iArrow"/></svg></a><span id="count"></span><a id="next" aria-label="下一盒磁带"><svg class="ico"><use href="#iArrow"/></svg></a></div></nav>
-   <h1 id="band"></h1>
-   <div class="meta"><p id="style"></p><a href="#story" id="readNote" hidden>手记 ↓</a></div>
-   <div class="sleeve"><div class="square"><img id="cover" alt=""></div></div>
-   <div class="caption"><h2 id="song"></h2>
-    <button id="listen" type="button" title="播放专辑试听" aria-label="播放专辑试听">
+   <nav><div class="navLeft"><a href="#wall" class="back"><svg class="ico rev"><use href="#iArrow"/></svg> 换磁带</a><a href="#story" id="readNote" hidden>手记 ↓</a></div><div><a id="prev" aria-label="上一盒磁带"><svg class="ico rev"><use href="#iArrow"/></svg></a><span id="count"></span><a id="next" aria-label="下一盒磁带"><svg class="ico"><use href="#iArrow"/></svg></a></div></nav>
+   <div class="keepsake">
+    <button class="tapeFace toggle" id="cassette" aria-label="播放">
+      <span class="pin tl"></span><span class="pin tr"></span><span class="pin bl"></span><span class="pin br"></span>
+      <span class="jcard">
+        <span class="printing"><span id="printSide">A</span><span id="printTitle"></span><span class="dolby">STEREO<br>NORMAL</span></span>
+        <span class="wrapArt"><img id="printArt" alt=""></span>
+        <span class="film"><span class="spool"><i></i></span><span class="meter"></span><span class="spool"><i></i></span></span>
+        <span class="maglabel"><b id="printBand"></b><span id="serial"></span></span>
+      </span>
+      <span class="railings"></span><span class="head"><i></i><i></i><span class="pin"></span><i></i><i></i></span>
+    </button>
+    <div id="slit">
+     <div id="slip">
+      <div class="info">
+       <div class="square"><img id="cover" alt=""></div>
+       <div class="caption"><h1 id="band"></h1><h2 id="song"></h2><p id="style"></p></div>
+      </div>
+      <div id="story" hidden></div>
+      <section id="gallery" hidden aria-label="当代电影大师现场照片">
+       <button type="button" class="goLeft" aria-label="上一张照片"><svg class="ico rev"><use href="#iArrow"/></svg></button>
+       <div id="strip"></div>
+       <button type="button" class="goRight" aria-label="下一张照片"><svg class="ico"><use href="#iArrow"/></svg></button>
+      </section>
+     </div>
+    </div>
+   </div>
+   <div class="underside"><button id="listen" type="button" title="播放专辑试听" aria-label="播放专辑试听">
 <svg width="138" height="30" viewBox="0 0 138 30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3 6Q10 5.3 22 6L23 25 4 24.6Q2.5 14 3.4 6M3 7L22 7" />
 <path class="play" d="M10 9L19 15 9 21Z"/><path class="pause" stroke-width="2.2" d="M10 11L10 20M16 11V20"/>
 <path d="M34 6Q33 15 33.4 22M39 13L39.5 22M39 9l.2-1M52 13C46 10 41 15 48 17S54 23 44 21M58 8L59 22M55 14L63 13M65 17Q75 15 71 12C68 10 61 20 69 21Q72 22 74 20M78 13L78 22Q80 4 86 21M96 14L97 22M95 10l.2-1M103 8L105 22M100 14L110 12M117 6L119 17M120 22l.2-1M124 5L126 16M127 21l.2-1M132 4L134 15M135 20l.2-1"/>
 </svg>
-</button>
-   </div>
-   <div id="story" hidden></div>
+</button></div>
    <div class="sources"><a id="outside" target="_blank" rel="noopener noreferrer"></a><a id="extra" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">播放本地音频</button></div>
  </article>
  <section class="right" id="right" aria-label="播放器">
@@ -1456,6 +1566,14 @@ function cover(el,r){
 }
 function render(){
  const r=current()
+ by('printTitle').textContent=r.title
+ by('printTitle').classList.toggle('long',r.title.length>12)
+ by('printBand').textContent=r.artist
+ by('serial').textContent='MTM–'+pad(index+1)+'   /   '+r.year
+ by('cassette').style.setProperty('--tint',paper[index])
+ cover(by('printArt'),r)
+ by('gallery').hidden=index!==13
+ if(index===13)mountGallery()
  by('band').textContent=r.artist
  by('band').classList.toggle('long',r.artist.length>12)
  by('song').textContent='《'+r.title+'》'
@@ -1590,56 +1708,103 @@ by('local').onchange=e=>{
 }
 by('reset').onclick=()=>{list.close();clearAlbum();start(0)}
 // 由磁带的实际屏幕位置计算装带轨迹，响应窗口尺寸变化。
-function animateLoad(rect){
- const tag=++transitionTag
+// 保留原堆叠的屏幕位置，再抽出选中的盒子，沿长轴翻到正面。
+let moves=[]
+function clearMotion(){
+ for(const a of moves)a.cancel()
+ moves=[]
  if(flight){flight.remove();flight=null}
- const disc=by('disc')
- for(const animation of disc.getAnimations())animation.currentTime=0
- const bay=by('bay').getBoundingClientRect()
- if(reduced.matches||!bay.width){launched=true;refreshButtons();return}
- launched=false;refreshButtons()
- const finish=()=>{if(tag===transitionTag){launched=true;refreshButtons();if(flight){flight.remove();flight=null}}}
- disc.animate([{opacity:.1,transform:'scale(.93)'},{opacity:1,transform:'scale(1)'}],{duration:350,delay:rect?400:0,fill:'backwards',easing:'ease-out'})
- by('bay').animate([{filter:'brightness(.25)'},{filter:'brightness(1.6)',offset:.82},{filter:'none'}],{duration:rect?810:350})
- if(!rect){setTimeout(finish,330);return}
- const el=document.createElement('div');el.className='fly';flight=el
- const max=Math.min(rect.width*.81,335,innerWidth*.73),h=max*.63
- const x=rect.x+(rect.width-max)/2,y=rect.y+rect.height/2-h/2
- const fx=bay.x+bay.width/2-max/2-x,fy=bay.y+bay.height/2-h/2-y
- const midx=innerWidth/2-max/2-x,midy=innerHeight*.48-h/2-y
- el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+max+'px;height:'+h+'px'
- const color=paper[index],fg=[3,6,7,11,12].includes(index)?milk:ink
- const id=pad(index+1)
- el.innerHTML='<svg viewBox="0 0 320 200"><rect x="1" y="1" rx="11" width="318" height="198" fill="#242524" stroke="#b5b6ac" stroke-width="2"/><rect x="14" y="15" width="292" height="132" rx="12" fill="'+color+'"/>'+
- t(27,46,267,19,current().title,fg,hei,850)+box(24,55,272,3,fg)+box(62,68,196,53,'#0e0f0f',24)+box(120,80,80,30,'#675b48',4)+barcode(23,127,55,12,fg)+t(152,138,137,11,current().artist,fg,hei)+
- box(0,0,320,200,'url(#age)',11)+box(0,0,320,200,'url(#caseReflection)',11)+box(0,0,320,200,'url(#shading)',11)+t(30,107,24,30,'A',fg)+t(257,98,29,11,'C–60',fg,code)+t(260,108,24,7,'STEREO',fg,code)+
- '<g stroke="#d6d6cc" stroke-width="9" stroke-dasharray="6 4" fill="#232422"><circle cx="91" cy="94" r="14"/><circle cx="229" cy="94" r="14"/></g><path fill="#161615" stroke="#666" d="M56 199L69 158H251L264 199Z"/><g fill="#aaa"><circle cx="86" cy="180" r="6"/><circle cx="234" cy="180" r="6"/><circle cx="9" cy="9" r="3"/><circle cx="311" cy="9" r="3"/><circle cx="9" cy="190" r="3"/><circle cx="311" cy="190" r="3"/></g><g stroke="#a7a7a7" stroke-width=".8" opacity=".6"><path d="M7 9h4M9 7v4M309 190h4M311 188v4M14 158h38m-38 4h36m-36 4h34m-34 4h32m225-12h34m-32 4h32m-30 4h30m-28 4h28"/></g><rect x="126" y="173" width="68" height="16" fill="#2e3031"/><text x="160" y="184" font-family="monospace" text-anchor="middle" font-size="10" fill="#c7c6c3">MTM–'+id+'</text><rect x="4" y="4" width="312" height="191" rx="11" fill="none" stroke="#ffffff40" stroke-width=".8"/></svg>'
- document.body.append(el)
- const anim=el.animate([
- {opacity:.6,transform:'perspective(780px) translate(0px,0px) rotateX(82deg) scale(1.1)'},
- {opacity:1,transform:'perspective(780px) translate('+midx+'px,'+midy+'px) rotateX(0) rotate(-8deg) scale(1)',offset:.46},
- {opacity:1,transform:'perspective(780px) translate('+fx+'px,'+fy+'px) rotateX(16deg) rotate(0deg) scale('+bay.width/max+')',offset:.93},
- {opacity:0,transform:'translate('+fx+'px,'+fy+'px) scale(.24,.16)'}],{duration:800,easing:'cubic-bezier(.3,.58,.26,1)',fill:'forwards'})
- anim.onfinish=anim.oncancel=finish
- setTimeout(finish,900)
 }
-function showView(detail){
+function tween(el,frames,duration,delay=0,easing='cubic-bezier(.24,.72,.26,1)'){
+ const a=el.animate(frames,{duration,delay,easing,fill:el.classList.contains('pickOut')?'both':'backwards'})
+ moves.push(a)
+ return a
+}
+function takeSnapshot(button){
+ if(!button||reduced.matches)return
+ const src=by('stack'),r=src.getBoundingClientRect()
+ const layer=document.createElement('div')
+ layer.className='casting';layer.setAttribute('aria-hidden','true')
+ const old=document.createElement('div')
+ old.className='snapshot'
+ old.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px'
+ layer.append(old)
+ let chosen,rect
+ for(const link of src.querySelectorAll('a')){
+  const s=link.getBoundingClientRect()
+  const item=document.createElement('div')
+  item.className='pickOut';item.style.cssText='top:'+(s.y-r.y)+'px;left:'+(s.x-r.x)+'px;width:'+s.width+'px;height:'+s.height+'px;z-index:'+link.style.zIndex
+  item.append(link.querySelector('svg').cloneNode(true))
+  old.append(item)
+  if(link===button){chosen=item;rect=s}
+ }
+ document.body.prepend(layer)
+ return {old,chosen,rect,layer}
+}
+function unfold(snapshot){
+ if(reduced.matches)return
+ const face=by('cassette'),dest=face.getBoundingClientRect()
+ const delay=snapshot?940:370
+ if(snapshot){
+  const {old,chosen,rect,layer}=snapshot
+  flight=layer
+  const forward=rect.width*(small.matches ? .12 : .29)
+  const drop=rect.height*.26
+  const at=offsets[index],dx=rect.x+rect.width*(.5+at[0]/500)+forward-(dest.x+dest.width/2)
+  const dy=rect.y+rect.height*.5+drop-(dest.y+dest.height/2)
+  const scale=rect.width/dest.width*at[3]/500
+  for(const other of old.children){
+   if(other===chosen)continue
+   const fall=parseInt(other.style.zIndex)>parseInt(chosen.style.zIndex)?rect.height:0
+   tween(other,[{opacity:1,transform:'translate(0,0)'},{opacity:.86,transform:'translate(0,0)',offset:.32},{opacity:0,transform:'translate(-16%,'+fall+'px)'}],535,138,'ease-in-out')
+  }
+  chosen.style.zIndex=40
+  tween(chosen,[
+   {transform:'translate(0px,0px)',easing:'cubic-bezier(.28,.04,.22,1)'},
+   {transform:'translate('+forward+'px,'+drop+'px)',opacity:1,offset:.74},
+   {transform:'translate('+forward+'px,'+drop+'px) scaleY(.2)',opacity:0}
+  ],560,0,'linear').onfinish=()=>chosen.remove()
+  tween(old,[{opacity:1},{opacity:0}],265,420,'linear').onfinish=()=>layer.remove()
+  tween(face,[
+   {transform:'perspective(1300px) translate('+dx+'px,'+dy+'px) rotateZ('+at[2]+'deg) rotateX(88deg) scale('+scale+')',opacity:0},
+   {transform:'perspective(1300px) translate('+dx+'px,'+dy+'px) rotateZ('+at[2]+'deg) rotateX(81deg) scale('+scale+')',opacity:1,offset:.16},
+   {transform:'perspective(1300px) translate('+dx*.53+'px,'+dy*.45+'px) rotateZ(-4deg) rotateX(38deg) scale(1.055)',opacity:1,offset:.48},
+   {transform:'perspective(1300px) translate(0px,-3px) rotateZ(.6deg) rotateX(0deg) scale(1)',opacity:1,offset:.87},
+   {transform:'perspective(1300px) translate(0px,0px) rotateZ(0deg) rotateX(0deg) scale(1)',opacity:1}
+  ],590,387,'cubic-bezier(.27,.1,.27,1)')
+ }else{
+  tween(face,[{opacity:0,transform:'translateY(-10%) rotateX(32deg)'},{opacity:1,transform:'none'}],380)
+ }
+ tween(by('slip'),[{transform:'translateY(-102%)'},{transform:'translateY(-97%)',offset:.09},{transform:'translateY(0)'}],current().note?940:680,delay,'cubic-bezier(.3,.05,.16,1)')
+ for(const el of document.querySelectorAll('#page nav,.underside,#page .sources,.detail .right')){
+  if(el===by('right')&&!small.matches)continue
+  const nav=el.tagName==='NAV'
+  tween(el,[{opacity:0},{opacity:1}],320,nav?delay*.65:delay+385)
+ }
+}
+function showView(detail,snapshot){
+ clearMotion()
  document.body.classList.toggle('detail',detail)
  by('library').hidden=detail
  by('page').hidden=!detail
+ by('nowTitle').title=detail?'查看曲目':'打开 '+current().title
  document.title=detail?current().artist+' · '+current().title+' | 面条面的收音机':'面条面的收音机'
  window.scrollTo({top:0,behavior:'instant'})
- if(detail&&!reduced.matches)by('page').animate([{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'translateX(0)'}],{duration:390,easing:'ease-out'})
+ if(detail)unfold(snapshot)
 }
 function pick(i,button){
- const from=button?.getBoundingClientRect()
+ const snap=takeSnapshot(button)
  const fresh=i!==index
  if(fresh){clearAlbum();index=i;render()}
  if(location.hash!==hashFor(i))history.pushState(null,'',hashFor(i))
- showView(true)
- if(fresh||!loadingSource()||media.ended){animateLoad(from);start(0)}
- else if(media.paused)toggle()
+ showView(true,snap)
+ if(fresh||!loadingSource()||media.ended){
+  for(const a of by('disc').getAnimations())a.currentTime=0
+  start(0)
+ }else if(media.paused)toggle()
 }
+
+
 function route(){
  const m=/^#album-(\d+)$/.exec(location.hash),i=m?Number(m[1])-1:-1
  const detail=!!records[i]
@@ -1655,7 +1820,7 @@ by('nowTitle').onclick=()=>by('page').hidden?openDeck():openList()
 window.addEventListener('hashchange',route)
 window.addEventListener('pagehide',()=>media.pause())
 window.addEventListener('keydown',e=>{
- if(list.open||e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='INPUT')return
+ if(e.defaultPrevented||list.open||e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='INPUT')return
  if(e.code==='Space'&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();if(!e.repeat)toggle()}
  if(e.key==='Escape'&&!by('page').hidden)location.hash='wall'
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();start(num+(e.key==='ArrowRight'?1:-1))}
@@ -1677,6 +1842,141 @@ const initial=/^#album-(\d+)$/.exec(location.hash)
 if(initial&&records[+initial[1]-1])index=+initial[1]-1
 render()
 route()
+
+function mountGallery(){
+ if(by("strip").childElementCount)return
+ const photos=[["covers/show-group.webp","演出结束后的合影",1152,1080],["covers/show-stage.webp","开场前的舞台",1440,1080],["covers/show-live.webp","橙色灯光里的演出",1913,1080],["covers/show-keepsakes.webp","专辑、签名与纪念品",1080,1440]]
+const gallery=by('gallery'),strip=by('strip')
+const track=document.createElement('div')
+track.className='photoTrack'
+strip.append(track)
+strip.tabIndex=0
+strip.setAttribute('role','group')
+strip.setAttribute('aria-label','演出照片，可横向拖动或用左右方向键切换')
+const countPhotos=photos.length
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let slide=0,position=0,cycle=0,offsets=[],animation=0,drag=null,wheelTimer=0
+const mod=(v,n)=>((v%n)+n)%n
+// 三组相同的照片构成连续的轨道，移动时只改变轨道位置。
+for(let copy=0;copy<3;copy++){
+ const set=document.createElement('div')
+ set.className='photoSet'
+ if(copy!==1)set.setAttribute('aria-hidden','true')
+ for(const [src,caption,width,height] of photos){
+  const img=document.createElement('img')
+  img.alt=caption
+  img.width=width
+  img.height=height
+  img.className='photo'
+  img.draggable=false
+  img.src=src
+  set.append(img)
+ }
+ track.append(set)
+}
+function offset(index){
+ return Math.floor(index/countPhotos)*cycle+offsets[mod(index,countPhotos)]
+}
+function nearest(px){
+ let base=Math.floor(px/cycle)*countPhotos,best=base
+ for(let i=1;i<=countPhotos;i++){
+  if(Math.abs(offset(base+i)-px)<Math.abs(offset(best)-px))best=base+i
+ }
+ return best
+}
+function render(px){
+ position=px
+ const x=cycle+mod(px+cycle/2,cycle)-cycle/2
+ track.style.transform='translate3d('+(-x)+'px,0,0)'
+}
+function stopMotion(){
+ cancelAnimationFrame(animation)
+ animation=0
+ clearTimeout(wheelTimer)
+}
+function paint(){
+ if(!strip.clientWidth)return
+ stopMotion()
+ drag=null
+ strip.classList.remove('dragging')
+ const set=track.children[1],box=set.getBoundingClientRect()
+ cycle=box.width
+ offsets=Array.from(set.children,img=>img.getBoundingClientRect().left-box.left)
+ slide=mod(slide,countPhotos)
+ render(offset(slide))
+}
+new ResizeObserver(paint).observe(strip)
+function settle(target){
+ if(!cycle||gallery.hidden)return
+ stopMotion()
+ slide=target
+ const from=position,to=offset(slide),start=performance.now()
+ const duration=Math.min(520,255+Math.abs(to-from)*.62)
+ function finish(){
+  slide=mod(slide,countPhotos)
+  render(offset(slide))
+  animation=0
+ }
+ if(reducedMotion.matches||Math.abs(to-from)<.5){finish();return}
+ function frame(now){
+  const p=Math.min(1,Math.max(0,(now-start)/duration))
+  if(p>=1){finish();return}
+  render(from+(to-from)*(1-Math.pow(1-p,3)))
+  animation=requestAnimationFrame(frame)
+ }
+ animation=requestAnimationFrame(frame)
+}
+function move(step){if(!drag)settle(slide+step)}
+gallery.querySelector('.goLeft').onclick=()=>move(-1)
+gallery.querySelector('.goRight').onclick=()=>move(1)
+gallery.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  move(e.key==='ArrowLeft'?-1:1)
+ }
+})
+strip.addEventListener('pointerdown',e=>{
+ if(!cycle||!e.isPrimary||e.button!==0||drag)return
+ stopMotion()
+ drag={id:e.pointerId,x:e.clientX,from:position,at:performance.now(),last:e.clientX,v:0}
+ strip.setPointerCapture(e.pointerId)
+ strip.classList.add('dragging')
+})
+strip.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ const now=performance.now(),dt=now-drag.at
+ if(dt>0){
+  drag.v=drag.v*.3+.7*(drag.last-e.clientX)/Math.max(8,dt)
+  drag.last=e.clientX
+  drag.at=now
+ }
+ render(drag.from+drag.x-e.clientX)
+})
+function finishPhotoDrag(e){
+ if(!drag||e.pointerId!==drag.id)return
+ const d=drag
+ drag=null
+ strip.classList.remove('dragging')
+ const distance=position-d.from
+ const momentum=e.type==='pointerup'&&performance.now()-d.at<95?Math.max(-130,Math.min(130,d.v*90)):0
+ const first=nearest(d.from)
+ let goal=nearest(position+momentum)
+ if(goal===first && Math.abs(distance)>Math.min(46,strip.clientWidth*.12))goal+=Math.sign(distance)
+ settle(goal)
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])strip.addEventListener(event,finishPhotoDrag)
+strip.addEventListener('wheel',e=>{
+ if(drag||e.ctrlKey||!cycle)return
+ const change=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX
+ if(!change||(!e.shiftKey&&Math.abs(change)<=Math.abs(e.deltaY)))return
+ e.preventDefault()
+ stopMotion()
+ render(position+change*(e.deltaMode?16:1))
+ slide=nearest(position)
+ wheelTimer=setTimeout(()=>settle(slide),145)
+},{passive:false})
+
+}
 
 </script>
 </body></html>
